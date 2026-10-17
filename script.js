@@ -40,7 +40,17 @@ const numberButtons = document.querySelectorAll(".buttons button");
 
 numberButtons.forEach(button => {
     button.addEventListener("click", () => {
-        if (!/^\d$/.test(button.textContent)) {
+        if (!/^\d$/.test(button.textContent) && button.textContent !== ".") {
+            return;
+        }
+
+        if (button.textContent === ".") {
+            if (shouldResetDisplay) {
+                display.textContent = "0.";
+                shouldResetDisplay = false;
+            } else if (!display.textContent.includes(".")) {
+                display.textContent += ".";
+            }
             return;
         }
 
@@ -54,7 +64,6 @@ numberButtons.forEach(button => {
         }
     });
 });
-
 const buttons = document.querySelectorAll(".buttons button");
 
 buttons.forEach(button => {
