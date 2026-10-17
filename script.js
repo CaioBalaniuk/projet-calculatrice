@@ -28,3 +28,17 @@ function operate(operator, a, b) {
         return divide(a, b);
     }
 }
+
+const display = document.querySelector(".display");
+
+const numberButtons = document.querySelectorAll(".buttons button");
+
+numberButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        if (display.textContent === "0") {
+            display.textContent = button.textContent;
+        } else {
+            display.textContent += button.textContent;
+        }
+    });
+});
