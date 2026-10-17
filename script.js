@@ -8,7 +8,7 @@ function subtract(a, b) {
 
 function multiply(a, b) {
     return a * b;
-}  
+}
 
 function divide(a, b) {
     if (b === 0) {
@@ -29,16 +29,64 @@ function operate(operator, a, b) {
     }
 }
 
+let firstNumber = null;
+let secondNumber = null;
+let operator = null;
+let shouldResetDisplay = false;
+
 const display = document.querySelector(".display");
 
 const numberButtons = document.querySelectorAll(".buttons button");
 
 numberButtons.forEach(button => {
     button.addEventListener("click", () => {
-        if (display.textContent === "0") {
+        if (!/^\d$/.test(button.textContent)) {
+            return;
+        }
+
+        if (shouldResetDisplay) {
+            display.textContent = button.textContent;
+            shouldResetDisplay = false;
+        } else if (display.textContent === "0") {
             display.textContent = button.textContent;
         } else {
             display.textContent += button.textContent;
         }
     });
+});
+
+const buttons = document.querySelectorAll(".buttons button");
+
+buttons.forEach(button => {
+    if (["+", "-", "*", "/"].includes(button.textContent)) {
+        button.addEventListener("click", () => {
+            if (operator !== null && !shouldResetDisplay) {
+                secondNumber = Number(display.textContent);
+                firstNumber = operate(operator, firstNumber, secondNumber);
+                display.textContent = firstNumber;
+            } else {
+                firstNumber = Number(display.textContent);
+            }
+
+            operator = button.textContent;
+            shouldResetDisplay = true;
+        });
+    }
+});
+
+buttons.forEach(button => {
+    if (button.textContent === "=") {
+        button.addEventListener("click", () => {
+            if (operator === null || shouldResetDisplay) {
+                return;
+            }
+
+            secondNumber = Number(display.textContent);
+            display.textContent = operate(operator, firstNumber, secondNumber);
+
+            firstNumber = Number(display.textContent);
+            operator = null;
+            shouldResetDisplay = true;
+        });
+    }
 });
