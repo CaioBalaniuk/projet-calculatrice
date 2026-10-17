@@ -1,3 +1,4 @@
+
 function add(a, b) {
     return a + b;
 }
@@ -64,6 +65,7 @@ numberButtons.forEach(button => {
         }
     });
 });
+
 const buttons = document.querySelectorAll(".buttons button");
 
 buttons.forEach(button => {
@@ -71,7 +73,18 @@ buttons.forEach(button => {
         button.addEventListener("click", () => {
             if (operator !== null && !shouldResetDisplay) {
                 secondNumber = Number(display.textContent);
+
+                if (operator === "/" && secondNumber === 0) {
+                    display.textContent = "Nice try!";
+                    firstNumber = null;
+                    secondNumber = null;
+                    operator = null;
+                    shouldResetDisplay = true;
+                    return;
+                }
+
                 firstNumber = operate(operator, firstNumber, secondNumber);
+                firstNumber = Number(firstNumber.toFixed(5));
                 display.textContent = firstNumber;
             } else {
                 firstNumber = Number(display.textContent);
@@ -91,9 +104,23 @@ buttons.forEach(button => {
             }
 
             secondNumber = Number(display.textContent);
-            display.textContent = operate(operator, firstNumber, secondNumber);
 
-            firstNumber = Number(display.textContent);
+            if (operator === "/" && secondNumber === 0) {
+                display.textContent = "Nice try!";
+                firstNumber = null;
+                secondNumber = null;
+                operator = null;
+                shouldResetDisplay = true;
+                return;
+            }
+
+            let result = operate(operator, firstNumber, secondNumber);
+
+            result = Number(result.toFixed(5));
+
+            display.textContent = result;
+
+            firstNumber = result;
             operator = null;
             shouldResetDisplay = true;
         });
