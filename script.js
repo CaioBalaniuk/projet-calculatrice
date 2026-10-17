@@ -90,3 +90,14 @@ buttons.forEach(button => {
         });
     }
 });
+
+const clearButton = document.querySelector(".clear");
+
+clearButton.addEventListener("click", () => {
+    display.textContent = "0";
+
+    firstNumber = null;
+    secondNumber = null;
+    operator = null;
+    shouldResetDisplay = false;
+});
